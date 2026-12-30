@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：登录状态</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>登录状态（第一方 Cookie）</h1>
+<p>网址带 <code>#w=1</code> 时，本页脚本写一个 Cookie：名字 <code>zqck</code>，值是这次新生成的随机标记，只属于本页这一个路径，15 分钟后过期，只走 https；写完马上读回来，比一比读回的与这次写的是否相同，再把 <code>#w=1</code> 从地址栏去掉（只换地址栏，不重新载入）。之后刷新或再开同一网址都只读不写。不带片段时只读不写。不发请求，不外送，只显示在页上。</p>
+<p>状态：<span id="st" class="st">检测中</span></p>
+<p>写入：<span id="wr" class="st">—</span></p>
+<p>本页路径（不含主机名与片段）：<span id="url" class="mono">—</span></p>
+<p>网址指纹（主机名加路径的 SHA-256 前 5 位，两边相同才是同一网址）：<span id="fp" class="mono">—</span></p>
+<p><a href="ck.html">不带片段再开一次本页</a></p>
+<script src="lib.js"></script>
+<script src="ck.js"></script>
+</body>
+</html>

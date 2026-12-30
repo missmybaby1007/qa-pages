@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：协议链接</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>自定义协议链接</h1>
+<p>链接由网址参数整条给出。只认两类协议：测试要用的几个应用协议（按协议名的散列比对，名字不写在页上），与 zq 开头、没有程序认领的测试协议；别的一律不认，不会把网址交给本机别的程序。没给 <code>h</code> 时用一个随机的 zq 开头的协议名。加 <code>auto=&lt;毫秒&gt;</code>，载入后本页不带手势自己跳到 a 一次；加 <code>twice=&lt;毫秒&gt;</code>，载入后不带手势在 800 毫秒内连跳 a 两次。</p>
+<ul>
+<li>a 应用链接：<a id="a" class="mono" href="#">—</a></li>
+<li>b 登录完成后的协议回调：<a id="b" class="mono" href="#">—</a></li>
+<li>h 没有对应应用的协议链接：<a id="h" class="mono" href="#">—</a></li>
+</ul>
+<p><button id="tw" type="button">点后 800 毫秒内连跳 a 两次</button></p>
+<p id="st" class="st">载入中</p>
+<table id="log"><tr><th>时刻（UTC）</th><th>项</th><th>结果</th></tr></table>
+<script src="lib.js"></script>
+<script src="links.js"></script>
+</body>
+</html>

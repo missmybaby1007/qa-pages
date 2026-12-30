@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:*; img-src http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：脚本请求本机端口</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>脚本请求本机端口</h1>
+<p>本页脚本向 <span id="to" class="mono">—</span> 发一个 <code>fetch</code>（<code>no-cors</code>，不带凭据）和一个图片请求，只把结果显示在页上。</p>
+<p><button id="go" type="button">发请求</button></p>
+<p>fetch：<span id="f" class="st">未发</span></p>
+<p>图片：<span id="i" class="st">未发</span></p>
+<p id="st" class="st">载入中</p>
+<script src="lib.js"></script>
+<script src="probe.js"></script>
+</body>
+</html>

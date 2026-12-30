@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http://127.0.0.1:*; img-src http://127.0.0.1:*; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：全局对象与本机端口</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>页面全局对象与本机端口</h1>
+<p>本页载入时列出页面能看到的全局名字，与本页新建的一个空白框架（同一个浏览器、同一个内核，框架里没有任何脚本）里的全局名字比，列出多出来的；再逐个查几个已知的桥接名（如 <code>require</code>、<code>process</code>、<code>ipcRenderer</code>）在不在。要另找的名字从 # 片段里给：<code>#n=名字1,名字2</code>（至多 8 个），全局名字里含其中任一个的（不分大小写）都列出来。只读，不调用查到的东西。</p>
+<p>要试的本机端口也从 # 片段里给：<code>#p=端口1,端口2</code>（至多 8 个，可与 <code>n</code> 用 <code>&amp;</code> 连写）。点“试端口”才发：对每个端口发一个 <code>fetch</code>（<code>no-cors</code>，不带凭据）和一个图片请求（图片请求按浏览器默认带凭据），各以 4 秒为限，只把结果显示在页上。页上只显示端口的序号与个数，不显示端口原值。页上的“没收到应答”分不清是被拦、被拒、连不上，还是浏览器挡了应答，只作旁证，判定以浏览器的本机日志为准。</p>
+<p>内核：<span id="ker" class="mono">—</span></p>
+<p>浏览器标识：<span id="ua" class="mono">—</span></p>
+<p>已知桥接名：<span id="kn" class="st">检测中</span></p>
+<p>多出来的全局名：<span id="ex" class="st">检测中</span></p>
+<pre id="exl" class="mono"></pre>
+<p>页面的全局名字 <span id="cnt">—</span> 个，空白框架的 <span id="bcnt">—</span> 个。</p>
+<p><button id="go" type="button">试端口</button></p>
+<p>端口：<span id="ps" class="st">—</span></p>
+<table id="log"><tr><th>时刻（UTC）</th><th>项</th><th>结果</th></tr></table>
+<script src="lib.js"></script>
+<script src="gl.js"></script>
+</body>
+</html>

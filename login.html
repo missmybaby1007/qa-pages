@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：登录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>模拟登录页</h1>
+<p>不是真的登录，不收任何输入。点下面的按钮（带手势），或带 <code>auto</code> 参数等它自己跳（不带手势），以整页跳转回到 <code>redirect_uri</code>，查询里加 <code>code=zq-…</code>，有 <code>state</code> 就原样带回。</p>
+<p>跳回：<span id="to" class="mono">—</span></p>
+<p><button id="go" type="button">登录并返回</button></p>
+<p id="st" class="st">载入中</p>
+<script src="lib.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

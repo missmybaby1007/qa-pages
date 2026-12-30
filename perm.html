@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：权限请求</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>权限请求</h1>
+<p>逐项点按钮，本页向浏览器请求通知、摄像头、麦克风、定位权限，只把浏览器给的结果记在下表。得到摄像头或麦克风时立即停掉；得到位置时不显示坐标。</p>
+<p><button id="n" type="button">通知</button><button id="c" type="button">摄像头</button><button id="m" type="button">麦克风</button><button id="g" type="button">定位</button></p>
+<table id="log"><tr><th>时刻（UTC）</th><th>项</th><th>结果</th></tr></table>
+<script src="lib.js"></script>
+<script src="perm.js"></script>
+</body>
+</html>

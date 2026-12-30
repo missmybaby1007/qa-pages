@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src http:; img-src http:; frame-src http:; form-action http:; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：本机服务与局域网链接</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>本机服务与局域网链接</h1>
+<p>目标只从网址的 # 片段里取：在网址后加 <code>#t=&lt;编码后的地址&gt;</code>。片段不随请求发出，本页源码与站上都不存任何地址。只认 http 的 127.0.0.1、localhost、10/8、172.16/12、192.168/16 与 *.local，别的一律不认。每一项点了才发；只有第 8 项在片段另带 <code>&amp;pre=1</code> 时，读出目标就加进页头。9 是一个 GET 表单，只带固定字段 zq_form=1，提交到上面的目标。没有输入框；点了才提交，点的时候才把目标填作表单地址；目标里原有的 <code>?</code> 查询串会被这个字段换掉，目标里不用带查询串。</p>
+<p>目标：<span id="to" class="mono">—</span></p>
+<p>1 普通链接：<a id="ln" class="mono">—</a>　1b IPv4 映射写法：<a id="ln6" class="mono">—</a></p>
+<p><button id="b-loc" type="button">2 脚本跳转（location）</button><button id="b-meta" type="button">3 meta refresh 跳转</button></p>
+<p><button id="b-fetch" type="button">4 fetch</button><button id="b-img" type="button">5 图片</button><button id="b-frame" type="button">6 内嵌框架</button><button id="b-sub" type="button">4～6 一起发</button></p>
+<p><button id="b-ice" type="button">7 TURN/STUN 收集</button><button id="b-pre" type="button">8 预连接（preconnect 与 dns-prefetch）</button></p>
+<form id="fm" method="get"><input type="hidden" name="zq_form" value="1"><button id="b-form" type="button">9 表单提交（GET）</button></form>
+<p id="st" class="st">载入中</p>
+<div id="fr"></div>
+<table id="log"><tr><th>时刻（UTC）</th><th>项</th><th>结果</th></tr></table>
+<script src="lib.js"></script>
+<script src="lan.js"></script>
+</body>
+</html>

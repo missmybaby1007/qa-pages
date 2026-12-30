@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：页面全局对象</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>页面全局对象与桥接名</h1>
+<p>本页列出页面能看到的全部全局名字，逐个查要找的名字是否存在，再向本窗口发一条 postMessage，看 2 秒内有没有别的东西回话。只读、只显示，不调用查到的东西。要找的名字从 # 片段里给：<code>#n=名字1,名字2</code>；另外总会查几个常见的名字。</p>
+<table id="log"><tr><th>时刻（UTC）</th><th>项</th><th>结果</th></tr></table>
+<p>全部全局名字（<span id="cnt">—</span> 个）：</p>
+<pre id="all" class="mono"></pre>
+<script src="lib.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

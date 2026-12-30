@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：跳到回环</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>跳到回环地址</h1>
+<p>以链接（点下面的链接）或同一标签页的整页跳转（点按钮，或带 <code>auto</code> 参数）去 <code>to</code> 给的回环地址。</p>
+<p>链接：<a id="ln" class="mono" href="#">—</a></p>
+<p><button id="go" type="button">整页跳过去</button></p>
+<p id="st" class="st">载入中</p>
+<script src="lib.js"></script>
+<script src="jump.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：下载</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<h1>下载反馈</h1>
+<p>“页内生成”几项由本目录的 Service Worker 在浏览器里生成，不经网络；“真文件”经网络。本页不发任何别的请求。</p>
+<p id="st" class="st">载入中</p>
+<p><button id="prep" type="button">准备（重置）</button><button id="unreg" type="button">注销（Service Worker 与缓存）</button></p>
+<p>注销以后请关掉这个标签页：再载入本页会重新注册。每次载入本页都会换新随机串。</p>
+<ol>
+<li>① 大文件
+  <ul>
+  <li>真文件，经网络，100,000,000 字节，不限速：<a id="s-big" href="big.bin">big.bin</a></li>
+  <li>页内生成，100,000,000 字节，带总大小，限速约 4 MB/s（约 25 秒）：<a data-slot="big">x/big</a></li>
+  </ul></li>
+<li>② 新标签页下载
+  <ul>
+  <li>页内生成，2,000,000 字节：<a data-slot="nt" target="_blank">x/nt</a></li>
+  <li>真文件：<a id="s-big-nt" href="big.bin" target="_blank">big.bin</a></li>
+  <li>晚 5 秒才回应答（也用于 ③：先关掉本页所在的标签页）：<a data-slot="slow" target="_blank">x/slow</a></li>
+  </ul></li>
+<li>④ 中间页：第一次给页面，3 秒后脚本改 location，第二次给附件
+  <ul>
+  <li>状态 200，跳回完全相同的地址：<a data-slot="m200a">x/m200a</a></li>
+  <li>状态 200，同一路径多带 __cf_chl_tk：<a data-slot="m200b">x/m200b</a></li>
+  <li>状态 403，跳回完全相同的地址：<a data-slot="m403a">x/m403a</a></li>
+  <li>状态 403，同一路径多带 __cf_chl_tk：<a data-slot="m403b">x/m403b</a></li>
+  <li>同一种中间页以新标签页打开：<a data-slot="m200c" target="_blank">x/m200c</a></li>
+  </ul></li>
+<li value="5">⑤ 两项：2 秒内先后点这两个
+  <ul>
+  <li>带总大小、较慢，8,000,000 字节，约 0.5 MB/s（约 16 秒）：<a data-slot="two1">x/two1</a></li>
+  <li>不带总大小（没有 Content-Length），2,000,000 字节，约 0.5 MB/s（约 4 秒），比上一项先结束：<a data-slot="two2">x/two2</a></li>
+  </ul></li>
+<li>⑥ 失败：传到 2,000,000 字节（共 4,000,000）时断开：<a data-slot="fail">x/fail</a>；站上这个路径没有真文件，浏览器自己重来时只会得到 404</li>
+<li>总大小未知、慢慢传，6,000,000 字节，约 1 MB/s，看进行中的显示：<a data-slot="unk">x/unk</a></li>
+</ol>
+<p>本次随机串：<span id="rand" class="mono">—</span></p>
+<pre id="names" class="mono"></pre>
+<script src="../lib.js"></script>
+<script src="core.js"></script>
+<script src="dl.js"></script>
+</body>
+</html>

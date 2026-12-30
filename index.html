@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QA 测试页：目录</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>QA 测试页</h1>
+<p>这是软件测试用的静态网页。不收集任何数据，不用 Cookie 与本地存储（下载页只为下载测试临时用浏览器的 Cache Storage 与 Service Worker，可在页上注销），不加载第三方脚本，没有统计。表单只有 lan.html 上的一个：GET，只带固定字段 zq_form=1，点了才提交，只发往 # 片段里给的本机或局域网地址。网址里的查询串（<code>?</code> 后面）照常随请求到托管方，本站不记录、不转发；<code>#</code> 片段不随请求发出。</p>
+<table>
+<tr><th>页</th><th>做什么</th><th>参数</th></tr>
+<tr><td><a href="login.html">login.html</a></td><td>模拟登录页：整页跳回回环回调地址</td><td><code>redirect_uri</code>（只认 http://127.0.0.1、localhost、[::1]）、<code>state</code>、<code>auto</code>（毫秒，不带手势自动跳）</td></tr>
+<tr><td><a href="jump.html">jump.html</a></td><td>从本页以链接或同一标签页的整页跳转去一个回环地址</td><td><code>to</code>（只认回环）、<code>auto</code></td></tr>
+<tr><td><a href="probe.html">probe.html</a></td><td>本页脚本向 127.0.0.1 的一个端口发请求</td><td><code>port</code>、<code>path</code>、<code>auto</code></td></tr>
+<tr><td><a href="links.html">links.html</a></td><td>自定义协议链接；可让本页不带手势自己跳一次或连跳两次</td><td><code>a</code>、<code>b</code>、<code>h</code>（整条链接，只认测试要用的几个应用协议与 zq 开头的测试协议）、<code>auto</code>、<code>twice</code></td></tr>
+<tr><td><a href="lan.html">lan.html</a></td><td>指向本机服务或局域网地址的链接、脚本跳转、meta refresh、fetch、图片、内嵌框架、GET 表单，页上记时刻与结果</td><td>只在 # 片段里：<code>#t=</code>（只认 http 的 127.0.0.1、localhost、10/8、172.16/12、192.168/16、*.local）</td></tr>
+<tr><td><a href="perm.html">perm.html</a></td><td>请求通知、摄像头、麦克风、定位权限，页上只记浏览器给的结果</td><td>无</td></tr>
+<tr><td><a href="bridge.html">bridge.html</a></td><td>列出页面能看到的全局名字，查给定的名字在不在，发一条 postMessage 看有没有回话</td><td>只在 # 片段里：<code>#n=名字1,名字2</code></td></tr>
+<tr><td><a href="open.html">open.html</a></td><td>只是一页静态文字，供“打开网址”用</td><td>任意，页上不读</td></tr>
+<tr><td><a href="dl/index.html">dl/index.html</a></td><td>下载反馈：大文件、新标签页下载、晚 5 秒才应答、中间页、两项、失败、总大小未知</td><td>无</td></tr>
+</table>
+<p>不存在的路径会显示一页“没有这个页面”（状态 404）。</p>
+</body>
+</html>

@@ -1,0 +1,5 @@
+body { font: 15px/1.6 -apple-system, "PingFang SC", sans-serif; margin: 2em auto; max-width: 46em; padding: 0 1em; color: #222; }
+code, .mono { font-family: ui-monospace, Menlo, monospace; font-size: 13px; word-break: break-all; }
+button { font-size: 15px; padding: .3em 1em; margin: .2em .4em .2em 0; }
+.st { background: #f4f4f4; padding: .4em .6em; border-radius: 4px; }
+table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: .2em .5em; vertical-align: top; }
